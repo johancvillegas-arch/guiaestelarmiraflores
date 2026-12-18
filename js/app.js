@@ -8,6 +8,14 @@ let activeTour     = null;
 let markerLayer = {};   // { id: { marker, place } }
 let currentPlace = null; // lugar mostrado actualmente en el panel de detalle (si hay uno abierto)
 
+const FAVORITES_KEY = 'guiaEstelarFavoritos';
+let favorites = new Set();
+try {
+  favorites = new Set(JSON.parse(localStorage.getItem(FAVORITES_KEY) || '[]'));
+} catch (e) { /* localStorage no disponible: seguimos sin favoritos guardados */ }
+
+const USD_RATE = 3.75; // tipo de cambio aproximado S/. por US$ — actualizar periódicamente
+
 const i18n = {
   es: {
     title:       'Mapa Turístico de Miraflores y Centro de Lima · Eco Estelar',
@@ -21,6 +29,12 @@ const i18n = {
     getDirections: 'Cómo llegar',
     receptionistTip: 'Consejo del Recepcionista',
     includes: 'Incluye',
+    favoritesLabel: 'Favoritos',
+    callReception: 'Recepción',
+    share: 'Compartir',
+    shareCopied: 'Enlace copiado',
+    favAdded: 'Agregado a favoritos',
+    favRemoved: 'Quitado de favoritos',
     categories: {
       estelar:        'Nuestros Hoteles',
       restaurantes:   'Restaurantes',
@@ -50,6 +64,12 @@ const i18n = {
     getDirections: 'Get Directions',
     receptionistTip: "Receptionist's Tip",
     includes: 'Includes',
+    favoritesLabel: 'Favorites',
+    callReception: 'Reception',
+    share: 'Share',
+    shareCopied: 'Link copied',
+    favAdded: 'Added to favorites',
+    favRemoved: 'Removed from favorites',
     categories: {
       estelar:        'Our Hotels',
       restaurantes:   'Restaurants',
@@ -89,6 +109,9 @@ function applyLang() {
   const allLabel = document.querySelector('[data-category="all"] .cat-label');
   if (allLabel) allLabel.textContent = t.allCategories;
 
+  const favLabel = document.querySelector('#fav-filter-btn .cat-label');
+  if (favLabel) favLabel.textContent = t.favoritesLabel;
+
   if (placesData && activeZona !== 'tours') buildSidebar();
   if (currentPlace) showDetail(currentPlace);
 }
@@ -106,6 +129,92 @@ function tField(place, field) {
     if (enValue !== undefined) return enValue;
   }
   return place[field];
+}
+
+// ── Favoritos ──────────────────────────────────────────────────
+function isFavorite(id) {
+  return favorites.has(id);
+}
+
+function saveFavorites() {
+  try { localStorage.setItem(FAVORITES_KEY, JSON.stringify([...favorites])); }
+  catch (e) { /* localStorage no disponible */ }
+}
+
+function updateFavCount() {
+  const el = document.getElementById('fav-count');
+  if (el) el.textContent = favorites.size;
+}
+
+function toggleFavorite(id) {
+  const t = i18n[activeLang];
+  if (favorites.has(id)) {
+    favorites.delete(id);
+    showToast(t.favRemoved);
+  } else {
+    favorites.add(id);
+    showToast(t.favAdded);
+  }
+  saveFavorites();
+  updateFavCount();
+
+  const btn = document.getElementById('fav-toggle-btn');
+  if (btn) btn.textContent = favorites.has(id) ? '❤️' : '🤍';
+
+  if (activeCategory === '__favorites__') filterMarkers();
+}
+
+// ── Compartir ──────────────────────────────────────────────────
+function showToast(msg) {
+  let toast = document.getElementById('toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'toast';
+    toast.className = 'toast';
+    document.body.appendChild(toast);
+  }
+  toast.textContent = msg;
+  toast.classList.add('visible');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => toast.classList.remove('visible'), 2200);
+}
+
+async function sharePlace(place) {
+  const t = i18n[activeLang];
+  const description = tField(place, 'description') || '';
+  const url = `${location.origin}${location.pathname}?lugar=${place.id}`;
+  const text = `${place.name}${place.address ? ' — ' + place.address : ''}\n${description}`.trim();
+
+  if (navigator.share) {
+    try { await navigator.share({ title: place.name, text, url }); }
+    catch (e) { /* el usuario canceló el share */ }
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(`${text}\n${url}`);
+    showToast(t.shareCopied);
+  } catch (e) { /* clipboard no disponible */ }
+}
+
+// ── Conversor de moneda (S/. → US$, aproximado) ─────────────────
+function soles2usd(n) {
+  const usd = Math.round((n / USD_RATE) * 2) / 2;
+  return usd % 1 === 0 ? String(usd) : usd.toFixed(1);
+}
+
+function withUsd(text) {
+  if (!text) return text;
+  return text.replace(
+    /S\/\.?\s?(\d+(?:\.\d+)?)(\s?[–-]\s?(?:S\/\.?\s?)?(\d+(?:\.\d+)?))?/g,
+    (match, n1, range, n2) => {
+      const usd1 = soles2usd(parseFloat(n1));
+      if (n2) {
+        const usd2 = soles2usd(parseFloat(n2));
+        return `${match} (~US$${usd1}–${usd2})`;
+      }
+      return `${match} (~US$${usd1})`;
+    }
+  );
 }
 
 // ── Bootstrap ──────────────────────────────────────────────────
@@ -147,7 +256,9 @@ async function init() {
     console.log('[GuiaEstelar] Enlazando eventos…');
     bindEvents();
 
+    updateFavCount();
     applyLang();
+    openDeepLink();
     hideLoading();
     console.log('[GuiaEstelar] Listo.');
   } catch (err) {
@@ -164,6 +275,18 @@ async function init() {
 function showLoadError(msg) {
   const p = document.querySelector('#loading p');
   if (p) p.textContent = msg;
+}
+
+// Abre directo la ficha de un lugar compartido vía ?lugar=ID
+function openDeepLink() {
+  const id = new URLSearchParams(location.search).get('lugar');
+  if (!id) return;
+  const place = placesData.places.find(p => String(p.id) === id);
+  if (!place) return;
+
+  const zona = place.zona || 'miraflores';
+  if (zona !== activeZona) switchZona(zona);
+  showDetail(place);
 }
 
 // ── Mapa ───────────────────────────────────────────────────────
@@ -304,7 +427,9 @@ function filterMarkers() {
 
   Object.values(markerLayer).forEach(({ marker, place }) => {
     const matchZona = (place.zona || 'miraflores') === activeZona;
-    const matchCat  = activeCategory === 'all' || place.category === activeCategory;
+    const matchCat  = activeCategory === '__favorites__'
+      ? favorites.has(place.id)
+      : (activeCategory === 'all' || place.category === activeCategory);
     const matchText = !term
       || place.name.toLowerCase().includes(term)
       || (place.description || '').toLowerCase().includes(term)
@@ -321,6 +446,7 @@ function filterMarkers() {
 // ── Panel de detalle ───────────────────────────────────────────
 function showDetail(place) {
   currentPlace = place;
+  clearTimeout(closePanelTimeout);
   const cat   = placesData.categories.find(c => c.id === place.category);
   const dist  = haversine(
     placesData.hotel.lat, placesData.hotel.lng,
@@ -354,12 +480,15 @@ function showDetail(place) {
 
   const t = i18n[activeLang];
   const catLabel   = t.categories[cat.id] || cat.label;
-  const hours      = tField(place, 'hours');
-  const normativa  = tField(place, 'normativa');
-  const description = tField(place, 'description');
-  const tip        = tField(place, 'tip');
-  const nota       = tField(place, 'nota');
+  const hours      = withUsd(tField(place, 'hours'));
+  const normativa  = withUsd(tField(place, 'normativa'));
+  const description = withUsd(tField(place, 'description'));
+  const tip        = withUsd(tField(place, 'tip'));
+  const nota       = withUsd(tField(place, 'nota'));
   const incluye    = (activeLang === 'en' && place.incluye_en) ? place.incluye_en : place.incluye;
+
+  const telHref = `tel:${(placesData.hotel.phone || '').replace(/\s+/g, '')}`;
+  const favActive = isFavorite(place.id);
 
   document.getElementById('panel-content').innerHTML = `
     ${photoHtml}
@@ -368,6 +497,7 @@ function showDetail(place) {
       <span class="panel-badge" style="background:${cat.color}">${cat.emoji} ${catLabel}</span>
       <span class="panel-distance">🚶 ${distTxt} · ~${walk} min</span>
       ${stars ? `<span class="panel-rating">${stars} ${place.rating}</span>` : ''}
+      <button type="button" class="fav-btn" id="fav-toggle-btn" aria-label="${t.favoritesLabel}">${favActive ? '❤️' : '🤍'}</button>
     </div>
     ${place.address  ? `<div class="panel-row">📍 <span>${place.address}</span></div>`  : ''}
     ${hours    ? `<div class="panel-row">🕐 <span>${hours}</span></div>`    : ''}
@@ -382,7 +512,7 @@ function showDetail(place) {
       <div class="panel-incluye">
         <div class="incluye-label">✅ ${t.includes}</div>
         <ul class="incluye-list">
-          ${incluye.map(item => `<li>${item}</li>`).join('')}
+          ${incluye.map(item => `<li>${withUsd(item)}</li>`).join('')}
         </ul>
       </div>` : ''}
     ${nota ? `<div class="panel-nota">* ${nota}</div>` : ''}
@@ -390,7 +520,16 @@ function showDetail(place) {
       <a href="${mapsUrl}" target="_blank" rel="noopener" class="btn-maps">
         🚶 ${t.getDirections}
       </a>
+      <a href="${telHref}" class="btn-maps btn-secondary">
+        📞 ${t.callReception}
+      </a>
+      <button type="button" class="btn-maps btn-secondary" id="share-btn">
+        📤 ${t.share}
+      </button>
     </div>`;
+
+  document.getElementById('fav-toggle-btn').addEventListener('click', () => toggleFavorite(place.id));
+  document.getElementById('share-btn').addEventListener('click', () => sharePlace(place));
 
   const panel   = document.getElementById('detail-panel');
   const overlay = document.getElementById('overlay');
@@ -406,13 +545,16 @@ function showDetail(place) {
   map.panTo([place.lat, place.lng], { animate: true, duration: 0.5 });
 }
 
+let closePanelTimeout = null;
+
 function closePanel() {
   currentPlace = null;
   const panel   = document.getElementById('detail-panel');
   const overlay = document.getElementById('overlay');
   panel.classList.remove('visible');
   overlay.classList.add('hidden');
-  setTimeout(() => panel.classList.add('hidden'), 320);
+  clearTimeout(closePanelTimeout);
+  closePanelTimeout = setTimeout(() => panel.classList.add('hidden'), 320);
 }
 
 // ── Tours ──────────────────────────────────────────────────────
@@ -473,6 +615,7 @@ function bindEvents() {
     .forEach(t => t.addEventListener('click', () => switchZona(t.dataset.zona)));
 
   document.querySelector('[data-category="all"]').addEventListener('click', () => selectCategory('all'));
+  document.getElementById('fav-filter-btn').addEventListener('click', () => selectCategory('__favorites__'));
 
   document.getElementById('panel-close').addEventListener('click', closePanel);
   document.getElementById('overlay').addEventListener('click', closePanel);

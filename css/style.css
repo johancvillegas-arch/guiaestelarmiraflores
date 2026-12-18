@@ -536,7 +536,7 @@ html, body {
   font-size: 0.84rem;
   line-height: 1.45;
 }
-.panel-actions { display: flex; gap: 0.5rem; }
+.panel-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 .btn-maps {
   display: inline-flex;
   align-items: center;
@@ -553,6 +553,42 @@ html, body {
   transition: background var(--transition);
 }
 .btn-maps:hover { background: #3565B8; }
+.btn-maps.btn-secondary {
+  background: transparent;
+  border: 1.5px solid rgba(255,255,255,0.25);
+  color: var(--text);
+}
+.btn-maps.btn-secondary:hover { background: rgba(255,255,255,0.08); }
+
+.fav-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  line-height: 1;
+  padding: 0.1rem 0.3rem;
+  margin-left: auto;
+  transition: transform 0.15s ease;
+}
+.fav-btn:hover { transform: scale(1.15); }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.2rem;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--primary-dark);
+  color: var(--text);
+  border: 1px solid rgba(201,168,76,0.3);
+  padding: 0.6rem 1.1rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  z-index: 2000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.toast.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 /* ── Overlay ───────────────────────────────────────────────── */
 #overlay {
