@@ -16,8 +16,7 @@ try {
 
 const USD_RATE = 3.75; // tipo de cambio aproximado S/. por US$ — actualizar periódicamente
 
-// TODO: reemplazar por el número real de WhatsApp del hotel (con código de país, sin + ni espacios)
-const WHATSAPP_NUMBER = '51XXXXXXXXX';
+const WHATSAPP_NUMBER = '51955151882';
 const WHATSAPP_MESSAGE = 'Hola, estoy usando la Guía Estelar y tengo una consulta.';
 
 const i18n = {
