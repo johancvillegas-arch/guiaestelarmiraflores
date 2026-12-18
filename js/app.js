@@ -16,6 +16,10 @@ try {
 
 const USD_RATE = 3.75; // tipo de cambio aproximado S/. por US$ — actualizar periódicamente
 
+// TODO: reemplazar por el número real de WhatsApp del hotel (con código de país, sin + ni espacios)
+const WHATSAPP_NUMBER = '51XXXXXXXXX';
+const WHATSAPP_MESSAGE = 'Hola, estoy usando la Guía Estelar y tengo una consulta.';
+
 const i18n = {
   es: {
     title:       'Mapa Turístico de Miraflores y Centro de Lima · Eco Estelar',
@@ -30,7 +34,6 @@ const i18n = {
     receptionistTip: 'Consejo del Recepcionista',
     includes: 'Incluye',
     favoritesLabel: 'Favoritos',
-    callReception: 'Recepción',
     share: 'Compartir',
     shareCopied: 'Enlace copiado',
     favAdded: 'Agregado a favoritos',
@@ -65,7 +68,6 @@ const i18n = {
     receptionistTip: "Receptionist's Tip",
     includes: 'Includes',
     favoritesLabel: 'Favorites',
-    callReception: 'Reception',
     share: 'Share',
     shareCopied: 'Link copied',
     favAdded: 'Added to favorites',
@@ -487,7 +489,6 @@ function showDetail(place) {
   const nota       = withUsd(tField(place, 'nota'));
   const incluye    = (activeLang === 'en' && place.incluye_en) ? place.incluye_en : place.incluye;
 
-  const telHref = `tel:${(placesData.hotel.phone || '').replace(/\s+/g, '')}`;
   const favActive = isFavorite(place.id);
 
   document.getElementById('panel-content').innerHTML = `
@@ -519,9 +520,6 @@ function showDetail(place) {
     <div class="panel-actions">
       <a href="${mapsUrl}" target="_blank" rel="noopener" class="btn-maps">
         🚶 ${t.getDirections}
-      </a>
-      <a href="${telHref}" class="btn-maps btn-secondary">
-        📞 ${t.callReception}
       </a>
       <button type="button" class="btn-maps btn-secondary" id="share-btn">
         📤 ${t.share}
@@ -610,6 +608,11 @@ function switchZona(zona) {
 // ── Eventos ────────────────────────────────────────────────────
 function bindEvents() {
   document.getElementById('lang-toggle').addEventListener('click', toggleLang);
+
+  const fab = document.getElementById('whatsapp-fab');
+  if (fab) {
+    fab.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
+  }
 
   document.querySelectorAll('.zona-tab[data-zona]')
     .forEach(t => t.addEventListener('click', () => switchZona(t.dataset.zona)));
