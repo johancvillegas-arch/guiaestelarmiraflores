@@ -594,7 +594,7 @@ html, body {
 #whatsapp-fab {
   position: fixed;
   right: 18px;
-  bottom: 18px;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px) + 72px); /* deja libre el badge "Powered by Netlify" */
   width: 56px;
   height: 56px;
   background: #25D366;
