@@ -590,6 +590,29 @@ html, body {
 }
 .toast.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+/* ── Botón flotante de WhatsApp ────────────────────────────── */
+#whatsapp-fab {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 56px;
+  height: 56px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+  z-index: 1500;
+  transition: transform var(--transition);
+}
+#whatsapp-fab:hover { transform: scale(1.08); }
+#whatsapp-fab svg {
+  width: 28px;
+  height: 28px;
+  fill: #fff;
+}
+
 /* ── Overlay ───────────────────────────────────────────────── */
 #overlay {
   position: fixed;
