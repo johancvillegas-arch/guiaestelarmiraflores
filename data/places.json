@@ -428,7 +428,8 @@
       "tip": "Uno de los parques menos conocidos del malecón pero de los más bonitos. Perfecto para fotografía al atardecer.",
       "hours_en": "Open all day",
       "description_en": "A gift from the Italian city of Domodossola. European-style gardens with sculptures and benches along the cliffside.",
-      "tip_en": "One of the lesser-known parks along the boardwalk but one of the prettiest. Perfect for sunset photos."
+      "tip_en": "One of the lesser-known parks along the boardwalk but one of the prettiest. Perfect for sunset photos.",
+      "foto": "img/miraflores/Parque Domodossola.webp"
     },
     {
       "id": 60,
@@ -491,7 +492,8 @@
       "tip": "Un rincón tranquilo y fotogénico del malecón. Menos conocido por los turistas, ideal para una pausa relajada con vista al mar.",
       "hours_en": "Open all day",
       "description_en": "A park designed as a Chinese garden, donated by Lima's Chinese-Peruvian community. A pagoda, ornamental plants and clifftop Pacific views.",
-      "tip_en": "A quiet, photogenic corner of the boardwalk. Less known to tourists — ideal for a relaxed break with ocean views."
+      "tip_en": "A quiet, photogenic corner of the boardwalk. Less known to tourists — ideal for a relaxed break with ocean views.",
+      "foto": "img/miraflores/Parque Chino de Miraflores.webp"
     },
     {
       "id": 64,
