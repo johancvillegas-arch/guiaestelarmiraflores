@@ -396,7 +396,8 @@
       "tip": "Aquí operan los instructores de parapente tándem. No necesitas experiencia previa. Costo aproximado S/150–S/250.",
       "hours_en": "Open all day",
       "description_en": "Clifftop park and Miraflores' official paragliding launch site. Named after naturalist Antonio Raimondi.",
-      "tip_en": "This is where the tandem paragliding instructors operate. No prior experience needed. Cost approx. S/150–S/250."
+      "tip_en": "This is where the tandem paragliding instructors operate. No prior experience needed. Cost approx. S/150–S/250.",
+      "foto": "img/miraflores/Parque Raimondi.webp"
     },
     {
       "id": 58,
@@ -411,7 +412,8 @@
       "tip": "Un lugar tranquilo para sentarse a leer o contemplar el Pacífico. Menos concurrido que el Parque del Amor.",
       "hours_en": "Open all day",
       "description_en": "A tribute to the German mathematician and archaeologist who dedicated her life to studying the Nazca Lines. Gardens with ocean views.",
-      "tip_en": "A quiet spot to sit and read or take in the Pacific. Less crowded than Parque del Amor."
+      "tip_en": "A quiet spot to sit and read or take in the Pacific. Less crowded than Parque del Amor.",
+      "foto": "img/miraflores/Parque Maria Reiche.webp"
     },
     {
       "id": 59,
@@ -426,7 +428,8 @@
       "tip": "Uno de los parques menos conocidos del malecón pero de los más bonitos. Perfecto para fotografía al atardecer.",
       "hours_en": "Open all day",
       "description_en": "A gift from the Italian city of Domodossola. European-style gardens with sculptures and benches along the cliffside.",
-      "tip_en": "One of the lesser-known parks along the boardwalk but one of the prettiest. Perfect for sunset photos."
+      "tip_en": "One of the lesser-known parks along the boardwalk but one of the prettiest. Perfect for sunset photos.",
+      "foto": "img/miraflores/Parque Domodossola.webp"
     },
     {
       "id": 60,
@@ -457,7 +460,8 @@
       "tip": "Desde aquí puedes bajar directamente a LarcoMar por las escaleras o el ascensor. Vista espectacular de noche.",
       "hours_en": "Open all day",
       "description_en": "Elevated park above Larcomar with panoramic views of the mall and the Pacific. The link between the boardwalk and Larcomar.",
-      "tip_en": "You can head straight down to Larcomar from here via the stairs or elevator. Spectacular views at night."
+      "tip_en": "You can head straight down to Larcomar from here via the stairs or elevator. Spectacular views at night.",
+      "foto": "img/miraflores/Parque Salazar.webp"
     },
     {
       "id": 62,
@@ -472,7 +476,8 @@
       "tip": "Desde aquí puedes continuar caminando hacia Barranco por el malecón — unos 20 minutos adicionales con vista al mar.",
       "hours_en": "Open all day",
       "description_en": "The southern end of the Miraflores boardwalk, bordering Barranco. The quietest, most tree-lined stretch of the coastal circuit.",
-      "tip_en": "From here you can keep walking toward Barranco along the boardwalk — about 20 more minutes with ocean views."
+      "tip_en": "From here you can keep walking toward Barranco along the boardwalk — about 20 more minutes with ocean views.",
+      "foto": "img/miraflores/Parque de la Reserva del Malecon.webp"
     },
     {
       "id": 63,
@@ -487,7 +492,8 @@
       "tip": "Un rincón tranquilo y fotogénico del malecón. Menos conocido por los turistas, ideal para una pausa relajada con vista al mar.",
       "hours_en": "Open all day",
       "description_en": "A park designed as a Chinese garden, donated by Lima's Chinese-Peruvian community. A pagoda, ornamental plants and clifftop Pacific views.",
-      "tip_en": "A quiet, photogenic corner of the boardwalk. Less known to tourists — ideal for a relaxed break with ocean views."
+      "tip_en": "A quiet, photogenic corner of the boardwalk. Less known to tourists — ideal for a relaxed break with ocean views.",
+      "foto": "img/miraflores/Parque Chino de Miraflores.webp"
     },
     {
       "id": 64,
@@ -502,7 +508,8 @@
       "tip": "Perfecto para escapar del bullicio del centro de Miraflores. Desde aquí se puede caminar por el malecón hacia el sur con vistas continuas al Pacífico.",
       "hours_en": "Open all day",
       "description_en": "A park at the northern end of the Miraflores boardwalk, near the border with San Isidro. A quiet, tree-lined clifftop area.",
-      "tip_en": "Perfect for escaping the bustle of central Miraflores. From here you can walk south along the boardwalk with continuous Pacific views."
+      "tip_en": "Perfect for escaping the bustle of central Miraflores. From here you can walk south along the boardwalk with continuous Pacific views.",
+      "foto": "img/miraflores/Parque De La Pera.webp"
     },
     {
       "id": 65,
@@ -533,7 +540,8 @@
       "tip": "Menos concurrido que el Parque Kennedy. Buena opción para correr, hacer picnic o simplemente descansar. Cuenta con servicios higiénicos públicos.",
       "hours_en": "Mon–Sun: 6:00 AM – 10:00 PM",
       "description_en": "Historic park honoring the Battle of Miraflores (1881). Large green areas, sports courts and monuments. A quiet retreat away from the tourist crowds.",
-      "tip_en": "Less crowded than Parque Kennedy. A good spot for jogging, a picnic or just relaxing. Public restrooms available."
+      "tip_en": "Less crowded than Parque Kennedy. A good spot for jogging, a picnic or just relaxing. Public restrooms available.",
+      "foto": "img/miraflores/Parque Reducto N2.webp"
     },
     {
       "id": 79,
@@ -555,30 +563,11 @@
       "normativa_en": "National Cultural Heritage — Law No. 28296"
     },
     {
-      "id": 80,
-      "name": "Museo Amano",
-      "category": "ecoestelar",
-      "pinEmoji": "🎨",
-      "foto": "",
-      "lat": -12.113757,
-      "lng": -77.04077,
-      "address": "C. Retiro 160, Miraflores",
-      "hours": "Lun–Vie: 10:00 – 17:00 | Solo con reserva previa",
-      "rating": 4.8,
-      "description": "Colección de textiles prehispánicos Chancay, Paracas e Inca. Experiencia íntima y poco masificada.",
-      "tip": "Solo con reserva previa. Visita guiada de 1 hora en español e inglés.",
-      "normativa": "Patrimonio Cultural de la Nación — Ley N°28296",
-      "hours_en": "Mon–Fri: 10:00 AM – 5:00 PM | Reservation required",
-      "description_en": "Collection of pre-Hispanic Chancay, Paracas and Inca textiles. An intimate experience, rarely crowded.",
-      "tip_en": "Reservation required. 1-hour guided tour in Spanish and English.",
-      "normativa_en": "National Cultural Heritage — Law No. 28296"
-    },
-    {
       "id": 81,
       "name": "Boulevard de Artesanías",
       "category": "ecoestelar",
       "pinEmoji": "🧶",
-      "foto": "",
+      "foto": "img/miraflores/Boulevard de Artesanias.webp",
       "lat": -12.1165,
       "lng": -77.028157,
       "address": "Miraflores, Lima",
@@ -597,7 +586,7 @@
       "name": "Bajada Balta",
       "category": "ecoestelar",
       "pinEmoji": "🪨",
-      "foto": "",
+      "foto": "img/miraflores/Bajada Balta.webp",
       "lat": -12.12465,
       "lng": -77.0332,
       "address": "Bajada Balta, Miraflores",
@@ -613,28 +602,26 @@
     },
     {
       "id": 83,
-      "name": "Ficus Centenarios del Malecón",
+      "name": "Puente de la Paz",
       "category": "ecoestelar",
-      "pinEmoji": "🌳",
-      "foto": "",
-      "lat": -12.123475,
-      "lng": -77.039579,
+      "pinEmoji": "🌉",
+      "foto": "img/miraflores/Puente de la Paz.webp",
+      "lat": -12.137873918093973,
+      "lng": -77.02674575150446,
       "hours": "Abierto todo el día",
-      "rating": 4.6,
-      "description": "Ejemplares de Ficus benjamina de más de 80 años. Corredor verde patrimonial sobre los acantilados del Pacífico.",
-      "tip": "Los troncos más gruesos cerca del Parque Raimondi superan 1m de diámetro.",
-      "normativa": "Árboles patrimoniales — Ordenanza N°452-MM",
+      "rating": 4.7,
+      "description": "Puente peatonal acristalado que cruza la Vía Expresa en el sur de Miraflores, con iluminación LED que cambia de color al anochecer. Símbolo de conexión segura entre ambos lados del distrito.",
+      "tip": "La mejor vista es de noche, cuando se ilumina. Cruce peatonal seguro y accesible, cerca del Parque Bicentenario.",
       "hours_en": "Open all day",
-      "description_en": "Ficus benjamina trees over 80 years old. A heritage green corridor along the Pacific cliffs.",
-      "tip_en": "The thickest trunks near Parque Raimondi are over 1m in diameter.",
-      "normativa_en": "Heritage trees — Ordinance No. 452-MM"
+      "description_en": "A glass-enclosed pedestrian bridge crossing the Vía Expresa in southern Miraflores, with color-changing LED lighting at night. A symbol of safe connection between both sides of the district.",
+      "tip_en": "Best seen at night, when it lights up. A safe, accessible pedestrian crossing near Parque Bicentenario."
     },
     {
       "id": 84,
       "name": "Avistamiento de Pelícanos",
       "category": "ecoestelar",
       "pinEmoji": "🦅",
-      "foto": "",
+      "foto": "img/miraflores/Avistamiento de Pelicanos.webp",
       "lat": -12.129562,
       "lng": -77.036282,
       "hours": "Mejor: 7:00 – 10:00",
@@ -652,7 +639,7 @@
       "name": "Bioferia Parque Reducto",
       "category": "ecoestelar",
       "pinEmoji": "🥬",
-      "foto": "",
+      "foto": "img/miraflores/Bioferia Parque Reducto.webp",
       "lat": -12.127033,
       "lng": -77.02226,
       "hours": "Sábados: 8:00 – 14:00",
@@ -668,7 +655,7 @@
       "name": "Ciclovía del Malecón",
       "category": "ecoestelar",
       "pinEmoji": "🚲",
-      "foto": "",
+      "foto": "img/miraflores/Ciclovia del Malecon.webp",
       "lat": -12.127111,
       "lng": -77.035654,
       "hours": "Abierto todo el día",
@@ -686,7 +673,7 @@
       "name": "Parque Bicentenario",
       "category": "ecoestelar",
       "pinEmoji": "🌿",
-      "foto": "",
+      "foto": "img/miraflores/Parque Bicentenario.webp",
       "lat": -12.136452,
       "lng": -77.026358,
       "hours": "Abierto todo el día",
@@ -704,7 +691,7 @@
       "name": "Santuario patriótico REDUCTO N° 2",
       "category": "ecoestelar",
       "pinEmoji": "⚔️",
-      "foto": "",
+      "foto": "img/miraflores/Santuario Patriotico Reducto N2.webp",
       "lat": -12.12531,
       "lng": -77.023068,
       "hours": "Lun–Dom: 9:00 – 17:00",
@@ -1298,7 +1285,7 @@
       "name": "Museo Amano",
       "category": "ecoestelar",
       "pinEmoji": "🎨",
-      "foto": "",
+      "foto": "img/miraflores/Museo Amano.webp",
       "lat": -12.113521,
       "lng": -77.040941,
       "address": "C. Retiro 160, Miraflores",
@@ -1472,7 +1459,8 @@
       "tip": "Los olivos más antiguos tienen más de 400 años. Ideal para un paseo tranquilo o descanso entre actividades turísticas.",
       "hours_en": "Open all day",
       "description_en": "Urban forest declared a National Monument, with over 1,500 olive trees brought over from colonial Peru. San Isidro's traditional green heritage.",
-      "tip_en": "The oldest olive trees are over 400 years old. Ideal for a quiet stroll or a break between sightseeing."
+      "tip_en": "The oldest olive trees are over 400 years old. Ideal for a quiet stroll or a break between sightseeing.",
+      "foto": "img/miraflores/Parque El Olivar.webp"
     },
     {
       "id": 119,
