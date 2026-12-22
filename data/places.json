@@ -3,7 +3,7 @@
     "name": "Hotel Estelar Miraflores",
     "lat": -12.124328,
     "lng": -77.029157,
-    "address": "Av. Petit Thouars 5444, Miraflores, Lima",
+    "address": "Av. Alfredo Benavides 415, Miraflores",
     "phone": "+51 1 611 9000"
   },
   "categories": [
@@ -830,13 +830,14 @@
       "alwaysVisible": true,
       "lat": -12.124328,
       "lng": -77.029157,
-      "address": "Av. Petit Thouars 5444, Miraflores, Lima",
+      "address": "Av. Alfredo Benavides 415, Miraflores",
       "hours": "Recepción 24 horas",
-      "description": "Hotel de 5 estrellas en el corazón de Miraflores. Habitaciones de lujo, restaurante, spa y todos los servicios para una estadía perfecta en Lima.",
+      "description": "A pasos del reconocido Parque Kennedy y del Malecón de Miraflores, estarás rodeado de zonas comerciales, gastronómicas y culturales. Nuestro hotel combina confort y ubicación para que aproveches al máximo tu visita a la ciudad de los reyes.",
       "tip": "Nuestro equipo de recepción está disponible las 24 horas para orientarte sobre cualquier lugar de esta guía.",
       "hours_en": "24-hour front desk",
-      "description_en": "5-star hotel in the heart of Miraflores. Luxury rooms, restaurant, spa and every service for the perfect stay in Lima.",
-      "tip_en": "Our front desk team is available 24 hours to guide you to anywhere in this guide."
+      "description_en": "Just steps from the famous Parque Kennedy and the Malecón de Miraflores, you'll be surrounded by shopping, dining and cultural areas. Our hotel combines comfort and location so you can make the most of your visit to the City of Kings.",
+      "tip_en": "Our front desk team is available 24 hours to guide you to anywhere in this guide.",
+      "foto": "img/miraflores/Hotel Estelar Miraflores.webp"
     },
     {
       "id": 37,
