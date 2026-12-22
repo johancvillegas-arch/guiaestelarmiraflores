@@ -396,7 +396,8 @@
       "tip": "Aquí operan los instructores de parapente tándem. No necesitas experiencia previa. Costo aproximado S/150–S/250.",
       "hours_en": "Open all day",
       "description_en": "Clifftop park and Miraflores' official paragliding launch site. Named after naturalist Antonio Raimondi.",
-      "tip_en": "This is where the tandem paragliding instructors operate. No prior experience needed. Cost approx. S/150–S/250."
+      "tip_en": "This is where the tandem paragliding instructors operate. No prior experience needed. Cost approx. S/150–S/250.",
+      "foto": "img/miraflores/Parque Raimondi.webp"
     },
     {
       "id": 58,
@@ -411,7 +412,8 @@
       "tip": "Un lugar tranquilo para sentarse a leer o contemplar el Pacífico. Menos concurrido que el Parque del Amor.",
       "hours_en": "Open all day",
       "description_en": "A tribute to the German mathematician and archaeologist who dedicated her life to studying the Nazca Lines. Gardens with ocean views.",
-      "tip_en": "A quiet spot to sit and read or take in the Pacific. Less crowded than Parque del Amor."
+      "tip_en": "A quiet spot to sit and read or take in the Pacific. Less crowded than Parque del Amor.",
+      "foto": "img/miraflores/Parque Maria Reiche.webp"
     },
     {
       "id": 59,
@@ -457,7 +459,8 @@
       "tip": "Desde aquí puedes bajar directamente a LarcoMar por las escaleras o el ascensor. Vista espectacular de noche.",
       "hours_en": "Open all day",
       "description_en": "Elevated park above Larcomar with panoramic views of the mall and the Pacific. The link between the boardwalk and Larcomar.",
-      "tip_en": "You can head straight down to Larcomar from here via the stairs or elevator. Spectacular views at night."
+      "tip_en": "You can head straight down to Larcomar from here via the stairs or elevator. Spectacular views at night.",
+      "foto": "img/miraflores/Parque Salazar.webp"
     },
     {
       "id": 62,
@@ -472,7 +475,8 @@
       "tip": "Desde aquí puedes continuar caminando hacia Barranco por el malecón — unos 20 minutos adicionales con vista al mar.",
       "hours_en": "Open all day",
       "description_en": "The southern end of the Miraflores boardwalk, bordering Barranco. The quietest, most tree-lined stretch of the coastal circuit.",
-      "tip_en": "From here you can keep walking toward Barranco along the boardwalk — about 20 more minutes with ocean views."
+      "tip_en": "From here you can keep walking toward Barranco along the boardwalk — about 20 more minutes with ocean views.",
+      "foto": "img/miraflores/Parque de la Reserva del Malecon.webp"
     },
     {
       "id": 63,
@@ -502,7 +506,8 @@
       "tip": "Perfecto para escapar del bullicio del centro de Miraflores. Desde aquí se puede caminar por el malecón hacia el sur con vistas continuas al Pacífico.",
       "hours_en": "Open all day",
       "description_en": "A park at the northern end of the Miraflores boardwalk, near the border with San Isidro. A quiet, tree-lined clifftop area.",
-      "tip_en": "Perfect for escaping the bustle of central Miraflores. From here you can walk south along the boardwalk with continuous Pacific views."
+      "tip_en": "Perfect for escaping the bustle of central Miraflores. From here you can walk south along the boardwalk with continuous Pacific views.",
+      "foto": "img/miraflores/Parque De La Pera.webp"
     },
     {
       "id": 65,
@@ -533,7 +538,8 @@
       "tip": "Menos concurrido que el Parque Kennedy. Buena opción para correr, hacer picnic o simplemente descansar. Cuenta con servicios higiénicos públicos.",
       "hours_en": "Mon–Sun: 6:00 AM – 10:00 PM",
       "description_en": "Historic park honoring the Battle of Miraflores (1881). Large green areas, sports courts and monuments. A quiet retreat away from the tourist crowds.",
-      "tip_en": "Less crowded than Parque Kennedy. A good spot for jogging, a picnic or just relaxing. Public restrooms available."
+      "tip_en": "Less crowded than Parque Kennedy. A good spot for jogging, a picnic or just relaxing. Public restrooms available.",
+      "foto": "img/miraflores/Parque Reducto N2.webp"
     },
     {
       "id": 79,
@@ -1453,7 +1459,8 @@
       "tip": "Los olivos más antiguos tienen más de 400 años. Ideal para un paseo tranquilo o descanso entre actividades turísticas.",
       "hours_en": "Open all day",
       "description_en": "Urban forest declared a National Monument, with over 1,500 olive trees brought over from colonial Peru. San Isidro's traditional green heritage.",
-      "tip_en": "The oldest olive trees are over 400 years old. Ideal for a quiet stroll or a break between sightseeing."
+      "tip_en": "The oldest olive trees are over 400 years old. Ideal for a quiet stroll or a break between sightseeing.",
+      "foto": "img/miraflores/Parque El Olivar.webp"
     },
     {
       "id": 119,
