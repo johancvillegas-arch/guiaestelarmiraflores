@@ -1351,9 +1351,9 @@
       "zona": "tours",
       "pinEmoji": "🎫",
       "fotos": [
-        "",
-        "",
-        ""
+        "img/tours/City Tour 01.webp",
+        "img/tours/City Tour 02.webp",
+        "img/tours/City Tour 03.webp"
       ],
       "lat": -12.0464,
       "lng": -77.0328,
@@ -1378,9 +1378,9 @@
       "zona": "tours",
       "pinEmoji": "🏛",
       "fotos": [
-        "",
-        "",
-        ""
+        "img/tours/Lima Colonial y Moderna 01.webp",
+        "img/tours/Lima Colonial y Moderna 02.webp",
+        "img/tours/Lima Colonial y Moderna 03.webp"
       ],
       "lat": -12.126681,
       "lng": -77.036658,
@@ -1418,9 +1418,9 @@
       "zona": "tours",
       "pinEmoji": "⛲",
       "fotos": [
-        "",
-        "",
-        ""
+        "img/tours/Fuentes Magicas 01.webp",
+        "img/tours/Fuentes Magicas 02.webp",
+        "img/tours/Fuentes Magicas 03.webp"
       ],
       "lat": -12.0731,
       "lng": -77.0365,
@@ -1488,9 +1488,9 @@
       "zona": "tours",
       "pinEmoji": "🏺",
       "fotos": [
-        "",
-        "",
-        ""
+        "img/tours/Museo Larco 01.webp",
+        "img/tours/Museo Larco 02.webp",
+        "img/tours/Museo Larco 03.webp"
       ],
       "lat": -12.073068,
       "lng": -77.06308,
