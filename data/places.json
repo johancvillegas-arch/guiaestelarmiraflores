@@ -555,25 +555,6 @@
       "normativa_en": "National Cultural Heritage — Law No. 28296"
     },
     {
-      "id": 80,
-      "name": "Museo Amano",
-      "category": "ecoestelar",
-      "pinEmoji": "🎨",
-      "foto": "",
-      "lat": -12.113757,
-      "lng": -77.04077,
-      "address": "C. Retiro 160, Miraflores",
-      "hours": "Lun–Vie: 10:00 – 17:00 | Solo con reserva previa",
-      "rating": 4.8,
-      "description": "Colección de textiles prehispánicos Chancay, Paracas e Inca. Experiencia íntima y poco masificada.",
-      "tip": "Solo con reserva previa. Visita guiada de 1 hora en español e inglés.",
-      "normativa": "Patrimonio Cultural de la Nación — Ley N°28296",
-      "hours_en": "Mon–Fri: 10:00 AM – 5:00 PM | Reservation required",
-      "description_en": "Collection of pre-Hispanic Chancay, Paracas and Inca textiles. An intimate experience, rarely crowded.",
-      "tip_en": "Reservation required. 1-hour guided tour in Spanish and English.",
-      "normativa_en": "National Cultural Heritage — Law No. 28296"
-    },
-    {
       "id": 81,
       "name": "Boulevard de Artesanías",
       "category": "ecoestelar",
