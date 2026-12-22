@@ -300,21 +300,57 @@ function initMap() {
     zoomControl: false,
   });
 
-  const attribution = '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
+  const vectorAttribution = '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
+  const rasterAttribution = '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
 
-  if (typeof L.maplibreGL === 'function') {
-    L.maplibreGL({
-      style: 'https://tiles.openfreemap.org/styles/positron',
-      attribution,
-    }).addTo(map);
-  } else {
-    // Respaldo si MapLibre GL no cargó (p. ej. sin conexión al CDN)
-    console.warn('[GuiaEstelar] MapLibre GL no disponible, usando teselas OSM estándar.');
+  let rasterFallbackAdded = false;
+  function addRasterFallback(reason) {
+    if (rasterFallbackAdded) return;
+    rasterFallbackAdded = true;
+    console.warn('[GuiaEstelar] Usando teselas OSM estándar (respaldo). Motivo:', reason);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      attribution: rasterAttribution,
       subdomains: 'abc',
       maxZoom: 19,
     }).addTo(map);
+  }
+
+  if (typeof L.maplibreGL === 'function') {
+    try {
+      const vectorLayer = L.maplibreGL({
+        style: 'https://tiles.openfreemap.org/styles/positron',
+        attribution: vectorAttribution,
+      }).addTo(map);
+
+      // Si el mapa vectorial falla al cargar (teselas bloqueadas, outage del
+      // proveedor, etc.), nos caemos a teselas OSM crudas en vez de dejar un
+      // lienzo en blanco para siempre.
+      const glMap = typeof vectorLayer.getMaplibreMap === 'function'
+        ? vectorLayer.getMaplibreMap()
+        : vectorLayer._glMap;
+
+      if (glMap && typeof glMap.on === 'function') {
+        glMap.on('error', (e) => {
+          vectorLayer.remove();
+          addRasterFallback(e && e.error ? e.error.message : 'error de MapLibre GL');
+        });
+      }
+
+      // Red de seguridad: si tras unos segundos el estilo no ha terminado de
+      // cargar, asumimos que está bloqueado/caído y usamos el respaldo.
+      setTimeout(() => {
+        const stillLoading = !glMap || typeof glMap.loaded !== 'function' || !glMap.loaded();
+        if (stillLoading && !rasterFallbackAdded) {
+          vectorLayer.remove();
+          addRasterFallback('timeout esperando el mapa vectorial');
+        }
+      }, 6000);
+    } catch (e) {
+      console.warn('[GuiaEstelar] Error al iniciar MapLibre GL:', e);
+      addRasterFallback('excepción al iniciar MapLibre GL');
+    }
+  } else {
+    addRasterFallback('MapLibre GL no disponible (script no cargó)');
   }
 
   L.control.zoom({ position: 'topright' }).addTo(map);
