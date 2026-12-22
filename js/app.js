@@ -462,8 +462,32 @@ function showDetail(place) {
   const mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${placesData.hotel.lat},${placesData.hotel.lng}&destination=${place.lat},${place.lng}&travelmode=walking`;
 
   const c2 = cat.colorAlt || cat.color + 'AA';
+  const t = i18n[activeLang];
+  const catLabel   = t.categories[cat.id] || cat.label;
+  const favActive  = isFavorite(place.id);
+  // Las fichas de nuestros propios hoteles (categoría "estelar") usan la foto
+  // como fondo a pantalla completa, con el nombre y los datos encima.
+  const isHero = cat.id === 'estelar' && !!place.foto;
+
+  const metaBadges = `
+    <span class="panel-badge" style="background:${cat.color}">${cat.emoji} ${catLabel}</span>
+    ${!place.alwaysVisible ? `<span class="panel-distance">🚶 ${distTxt} · ~${walk} min</span>` : ''}
+    ${stars ? `<span class="panel-rating">${stars} ${place.rating}</span>` : ''}
+    <button type="button" class="fav-btn" id="fav-toggle-btn" aria-label="${t.favoritesLabel}">${favActive ? '❤️' : '🤍'}</button>`;
+
   let photoHtml;
-  if (place.fotos && place.fotos.length > 0) {
+  let nameMetaHtml = '';
+  if (isHero) {
+    photoHtml = `
+      <div class="panel-photo panel-photo--hero">
+        <img src="${place.foto}" alt="${place.name}">
+        <div class="panel-hero-gradient"></div>
+        <div class="panel-hero-text">
+          <div class="panel-name">${place.name}</div>
+          <div class="panel-meta">${metaBadges}</div>
+        </div>
+      </div>`;
+  } else if (place.fotos && place.fotos.length > 0) {
     const slots = place.fotos.map((f, i) => f
       ? `<div class="gallery-slot"><img src="${f}" alt="foto ${i + 1}"></div>`
       : `<div class="gallery-slot gallery-slot--placeholder" style="background:linear-gradient(135deg,${cat.color} 0%,${c2} 100%)">
@@ -471,16 +495,20 @@ function showDetail(place) {
          </div>`
     ).join('');
     photoHtml = `<div class="panel-gallery">${slots}</div>`;
+    nameMetaHtml = `
+      <div class="panel-name">${place.name}</div>
+      <div class="panel-meta">${metaBadges}</div>`;
   } else {
     photoHtml = place.foto
       ? `<div class="panel-photo"><img src="${place.foto}" alt="${place.name}"></div>`
       : `<div class="panel-photo panel-photo--placeholder" style="background:linear-gradient(135deg,${cat.color} 0%,${c2} 100%)">
            <span class="panel-photo-emoji">${place.pinEmoji || cat.emoji}</span>
          </div>`;
+    nameMetaHtml = `
+      <div class="panel-name">${place.name}</div>
+      <div class="panel-meta">${metaBadges}</div>`;
   }
 
-  const t = i18n[activeLang];
-  const catLabel   = t.categories[cat.id] || cat.label;
   const hours      = withUsd(tField(place, 'hours'));
   const normativa  = withUsd(tField(place, 'normativa'));
   const description = withUsd(tField(place, 'description'));
@@ -488,17 +516,9 @@ function showDetail(place) {
   const nota       = withUsd(tField(place, 'nota'));
   const incluye    = (activeLang === 'en' && place.incluye_en) ? place.incluye_en : place.incluye;
 
-  const favActive = isFavorite(place.id);
-
   document.getElementById('panel-content').innerHTML = `
     ${photoHtml}
-    <div class="panel-name">${place.name}</div>
-    <div class="panel-meta">
-      <span class="panel-badge" style="background:${cat.color}">${cat.emoji} ${catLabel}</span>
-      <span class="panel-distance">🚶 ${distTxt} · ~${walk} min</span>
-      ${stars ? `<span class="panel-rating">${stars} ${place.rating}</span>` : ''}
-      <button type="button" class="fav-btn" id="fav-toggle-btn" aria-label="${t.favoritesLabel}">${favActive ? '❤️' : '🤍'}</button>
-    </div>
+    ${nameMetaHtml}
     ${place.address  ? `<div class="panel-row">📍 <span>${place.address}</span></div>`  : ''}
     ${hours    ? `<div class="panel-row">🕐 <span>${hours}</span></div>`    : ''}
     ${normativa ? `<div class="panel-row panel-normativa">⚖️ <span>${normativa}</span></div>` : ''}
@@ -533,6 +553,7 @@ function showDetail(place) {
 
   panel.classList.remove('hidden');
   overlay.classList.remove('hidden');
+  document.getElementById('whatsapp-fab')?.classList.add('fab-hidden');
 
   // Doble rAF para activar la transición CSS después de remove('hidden')
   requestAnimationFrame(() =>
@@ -550,6 +571,7 @@ function closePanel() {
   const overlay = document.getElementById('overlay');
   panel.classList.remove('visible');
   overlay.classList.add('hidden');
+  document.getElementById('whatsapp-fab')?.classList.remove('fab-hidden');
   clearTimeout(closePanelTimeout);
   closePanelTimeout = setTimeout(() => panel.classList.add('hidden'), 320);
 }
