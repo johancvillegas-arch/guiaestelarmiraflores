@@ -183,7 +183,8 @@
       "tip": "Reserva con semanas de anticipación. El menú de almuerzo es más accesible que la degustación de noche. No dejes de probar el nigiri nikkei.",
       "hours_en": "Tue–Sat: 1:00 – 3:30 PM & 7:30 – 11:00 PM",
       "description_en": "Nikkei cuisine by chef Mitsuharu Tsumura. Ranked #1 on The World's 50 Best Restaurants 2025. A one-of-a-kind dining experience blending Peruvian and Japanese flavors.",
-      "tip_en": "Book weeks in advance. The lunch tasting menu is more affordable than the dinner one. Don't miss the nikkei nigiri."
+      "tip_en": "Book weeks in advance. The lunch tasting menu is more affordable than the dinner one. Don't miss the nikkei nigiri.",
+      "foto": "img/miraflores/Maido.webp"
     },
     {
       "id": 40,
@@ -243,7 +244,8 @@
       "tip": "Una de las experiencias más únicas de Lima: cenar literalmente sobre el océano. El cebiche y el tiradito con vista al mar son memorables. Reserva imprescindible.",
       "hours_en": "Mon–Sun: 12:00 PM – 12:00 AM",
       "description_en": "Iconic restaurant built over the sea on the Costa Verde pier. Specializes in seafood and Peruvian cuisine with panoramic Pacific views.",
-      "tip_en": "One of Lima's most unique experiences: dining literally over the ocean. The ceviche and tiradito with an ocean view are memorable. Reservations essential."
+      "tip_en": "One of Lima's most unique experiences: dining literally over the ocean. The ceviche and tiradito with an ocean view are memorable. Reservations essential.",
+      "foto": "img/miraflores/Rosa Nautica.webp"
     },
     {
       "id": 44,
@@ -378,7 +380,8 @@
       "tip": "El mirador exterior es gratis y vale la pena aunque no compren nada. Hay taxis autorizados en la salida principal. Llevar algo de abrigo: el viento del mar puede ser frío.",
       "hours_en": "Mon–Sun: 11:00 AM – 10:00 PM (restaurants until midnight)",
       "description_en": "Shopping center built into the clifftop with Pacific Ocean views. Fashion stores, a cinema, restaurants and bars. One of the best views in Lima.",
-      "tip_en": "The outdoor lookout is free and worth it even if you don't buy anything. Authorized taxis wait at the main exit. Bring a jacket — the sea breeze can be chilly."
+      "tip_en": "The outdoor lookout is free and worth it even if you don't buy anything. Authorized taxis wait at the main exit. Bring a jacket — the sea breeze can be chilly.",
+      "foto": "img/miraflores/Larcomar.webp"
     },
     {
       "id": 57,
@@ -438,7 +441,8 @@
       "tip": "El mejor atardecer de Miraflores se ve desde aquí. Llega 30 minutos antes de la puesta del sol. Completamente gratuito.",
       "hours_en": "Open all day",
       "description_en": "Miraflores' most iconic park. Home to \"El Beso\" (The Kiss), a sculpture by Peruvian artist Víctor Delfín. Gaudí-inspired mosaic benches overlooking the Pacific.",
-      "tip_en": "The best sunset in Miraflores is seen from here. Arrive 30 minutes before sunset. Completely free."
+      "tip_en": "The best sunset in Miraflores is seen from here. Arrive 30 minutes before sunset. Completely free.",
+      "foto": "img/miraflores/Parque del Amor.webp"
     },
     {
       "id": 61,
@@ -513,7 +517,8 @@
       "tip": "A pocos minutos del hotel. Los gatos son mansos y dejan que los acaricien. Los fines de semana hay shows de danza folclórica gratuitos en el anfiteatro.",
       "hours_en": "Open all day",
       "description_en": "The heart of Miraflores. Famous for dozens of stray cats adopted by the neighborhood. On weekends there's a craft fair, folk dance shows and live performers.",
-      "tip_en": "Just a few minutes from the hotel. The cats are tame and let you pet them. Free folk dance shows in the amphitheater on weekends."
+      "tip_en": "Just a few minutes from the hotel. The cats are tame and let you pet them. Free folk dance shows in the amphitheater on weekends.",
+      "foto": "img/miraflores/Parque Kennedy.webp"
     },
     {
       "id": 66,
@@ -535,7 +540,7 @@
       "name": "Huaca Pucllana",
       "category": "ecoestelar",
       "pinEmoji": "🏛",
-      "foto": "",
+      "foto": "img/miraflores/Huaca Pucllana.webp",
       "lat": -12.110893,
       "lng": -77.033628,
       "address": "Gral. Borgoño Cdra. 8, Miraflores",
@@ -869,7 +874,7 @@
       "category": "turismo",
       "zona": "centro",
       "pinEmoji": "🏛",
-      "foto": "",
+      "foto": "img/centro/Plaza Mayor.webp",
       "lat": -12.0464,
       "lng": -77.0328,
       "address": "Plaza Mayor, Cercado de Lima",
@@ -889,7 +894,7 @@
       "category": "turismo",
       "zona": "centro",
       "pinEmoji": "⛪",
-      "foto": "",
+      "foto": "img/centro/Catedral de Lima.webp",
       "lat": -12.046434,
       "lng": -77.029604,
       "address": "Plaza Mayor s/n, Cercado de Lima",
@@ -909,7 +914,7 @@
       "category": "ecoestelar",
       "zona": "centro",
       "pinEmoji": "⛪",
-      "foto": "",
+      "foto": "img/centro/Basilica San Francisco.webp",
       "lat": -12.045466,
       "lng": -77.027001,
       "address": "Jr. Ancash 471, Cercado de Lima",
@@ -929,7 +934,7 @@
       "category": "turismo",
       "zona": "centro",
       "pinEmoji": "🏛",
-      "foto": "",
+      "foto": "img/centro/Palacio de Gobierno.webp",
       "lat": -12.044753,
       "lng": -77.029823,
       "address": "Plaza Mayor s/n, Cercado de Lima",
@@ -967,7 +972,7 @@
       "category": "cultura",
       "zona": "centro",
       "pinEmoji": "🖼",
-      "foto": "",
+      "foto": "img/centro/MALI.webp",
       "lat": -12.0654,
       "lng": -77.0334,
       "address": "Paseo Colón 125, Lima",
@@ -1164,7 +1169,7 @@
       "category": "turismo",
       "zona": "centro",
       "pinEmoji": "🗽",
-      "foto": "",
+      "foto": "img/centro/Plaza San Martin.webp",
       "lat": -12.051591,
       "lng": -77.03462,
       "address": "Plaza San Martín, Cercado de Lima",
@@ -1472,7 +1477,7 @@
       "name": "Museo Larco",
       "category": "turismo",
       "pinEmoji": "🏺",
-      "foto": "",
+      "foto": "img/miraflores/Museo Larco.webp",
       "lat": -12.073068,
       "lng": -77.06308,
       "address": "Av. Bolívar 1515, Pueblo Libre, Lima",
@@ -1527,7 +1532,7 @@
       "name": "Barranco",
       "category": "turismo",
       "pinEmoji": "🎨",
-      "foto": "",
+      "foto": "img/miraflores/Barranco.webp",
       "lat": -12.149706,
       "lng": -77.021405,
       "address": "Barranco, Lima",
@@ -1544,7 +1549,7 @@
       "name": "Santuario de Pachacamac",
       "category": "turismo",
       "pinEmoji": "🏛",
-      "foto": "",
+      "foto": "img/miraflores/Pachacamac.webp",
       "lat": -12.255438,
       "lng": -76.90783,
       "address": "Lurín, Lima",
