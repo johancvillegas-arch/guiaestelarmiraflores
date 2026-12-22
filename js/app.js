@@ -30,6 +30,7 @@ const i18n = {
     zonaTabs: { miraflores: 'Miraflores', centro: 'Centro Histórico', tours: 'Tours Lima' },
     pdfTab: 'Actividades del mes',
     getDirections: 'Cómo llegar',
+    reserve: 'Reservar',
     receptionistTip: 'Consejo del Recepcionista',
     includes: 'Incluye',
     favoritesLabel: 'Favoritos',
@@ -64,6 +65,7 @@ const i18n = {
     zonaTabs: { miraflores: 'Miraflores', centro: 'Downtown', tours: 'Lima Tours' },
     pdfTab: 'Monthly Activities',
     getDirections: 'Get Directions',
+    reserve: 'Book this tour',
     receptionistTip: "Receptionist's Tip",
     includes: 'Includes',
     favoritesLabel: 'Favorites',
@@ -496,6 +498,7 @@ function showDetail(place) {
 
   const stars = buildStars(place.rating);
   const mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${placesData.hotel.lat},${placesData.hotel.lng}&destination=${place.lat},${place.lng}&travelmode=walking`;
+  const reserveUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Deseo reservar el tour: ${place.name}`)}`;
 
   const c2 = cat.colorAlt || cat.color + 'AA';
   const t = i18n[activeLang];
@@ -504,12 +507,15 @@ function showDetail(place) {
   // Las fichas de nuestros propios hoteles (categoría "estelar") usan la foto
   // como fondo a pantalla completa, con el nombre y los datos encima.
   const isHero = cat.id === 'estelar' && !!place.foto;
+  // Las fichas de tours no tienen distancia/favoritos (no aplican) ni
+  // "Cómo llegar"/"Compartir": en su lugar llevan un botón de reserva.
+  const isTour = place.zona === 'tours';
 
   const metaBadges = `
     <span class="panel-badge" style="background:${cat.color}">${cat.emoji} ${catLabel}</span>
-    ${!place.alwaysVisible ? `<span class="panel-distance">🚶 ${distTxt} · ~${walk} min</span>` : ''}
+    ${!place.alwaysVisible && !isTour ? `<span class="panel-distance">🚶 ${distTxt} · ~${walk} min</span>` : ''}
     ${stars ? `<span class="panel-rating">${stars} ${place.rating}</span>` : ''}
-    <button type="button" class="fav-btn" id="fav-toggle-btn" aria-label="${t.favoritesLabel}">${favActive ? '❤️' : '🤍'}</button>`;
+    ${!isTour ? `<button type="button" class="fav-btn" id="fav-toggle-btn" aria-label="${t.favoritesLabel}">${favActive ? '❤️' : '🤍'}</button>` : ''}`;
 
   let photoHtml;
   let nameMetaHtml = '';
@@ -573,16 +579,20 @@ function showDetail(place) {
       </div>` : ''}
     ${nota ? `<div class="panel-nota">* ${nota}</div>` : ''}
     <div class="panel-actions">
-      <a href="${mapsUrl}" target="_blank" rel="noopener" class="btn-maps">
-        🚶 ${t.getDirections}
-      </a>
-      <button type="button" class="btn-maps btn-secondary" id="share-btn">
-        📤 ${t.share}
-      </button>
+      ${isTour ? `
+        <a href="${reserveUrl}" target="_blank" rel="noopener" class="btn-maps">
+          📅 ${t.reserve}
+        </a>` : `
+        <a href="${mapsUrl}" target="_blank" rel="noopener" class="btn-maps">
+          🚶 ${t.getDirections}
+        </a>
+        <button type="button" class="btn-maps btn-secondary" id="share-btn">
+          📤 ${t.share}
+        </button>`}
     </div>`;
 
-  document.getElementById('fav-toggle-btn').addEventListener('click', () => toggleFavorite(place.id));
-  document.getElementById('share-btn').addEventListener('click', () => sharePlace(place));
+  document.getElementById('fav-toggle-btn')?.addEventListener('click', () => toggleFavorite(place.id));
+  document.getElementById('share-btn')?.addEventListener('click', () => sharePlace(place));
 
   const panel   = document.getElementById('detail-panel');
   const overlay = document.getElementById('overlay');
