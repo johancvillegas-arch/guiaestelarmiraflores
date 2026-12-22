@@ -846,13 +846,14 @@
       "hotelPin": true,
       "iconUrl": "icons/custom/Estelar-Bellavista.png",
       "alwaysVisible": true,
-      "lat": -12.120895,
-      "lng": -77.032079,
-      "address": "Bellavista, Miraflores, Lima",
-      "description": "Apartamentos amueblados de la marca Estelar en Miraflores. Opción ideal para estadías largas con todos los servicios del hotel.",
+      "lat": -12.120883,
+      "lng": -77.032124,
+      "address": "Calle Bellavista 216, Miraflores",
+      "description": "Se encuentra en una ubicación privilegiada en Miraflores, cerca del Pasaje San Ramón y del emblemático Parque Kennedy. Con fácil acceso a la Avenida Larco, es ideal para largas estancias y familias.",
       "tip": "Propiedad hermana del Hotel Estelar Miraflores. Consultar disponibilidad en recepción del hotel.",
-      "description_en": "Furnished apartments under the Estelar brand in Miraflores. Ideal for longer stays, with all the hotel's services.",
-      "tip_en": "A sister property of Hotel Estelar Miraflores. Ask at the hotel's front desk about availability."
+      "description_en": "Located in a privileged spot in Miraflores, near Pasaje San Ramón and the iconic Parque Kennedy. With easy access to Avenida Larco, it is ideal for longer stays and families.",
+      "tip_en": "A sister property of Hotel Estelar Miraflores. Ask at the hotel's front desk about availability.",
+      "foto": "img/miraflores/Estelar Apartamentos Bellavista.webp"
     },
     {
       "id": 33,
