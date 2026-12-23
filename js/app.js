@@ -32,6 +32,7 @@ const i18n = {
     getDirections: 'Cómo llegar',
     reserve: 'Reservar',
     receptionistTip: 'Consejo del Recepcionista',
+    careTip: 'Cuida este lugar',
     includes: 'Incluye',
     favoritesLabel: 'Favoritos',
     share: 'Compartir',
@@ -67,6 +68,7 @@ const i18n = {
     getDirections: 'Get Directions',
     reserve: 'Book this tour',
     receptionistTip: "Receptionist's Tip",
+    careTip: 'Help protect this place',
     includes: 'Includes',
     favoritesLabel: 'Favorites',
     share: 'Share',
@@ -556,6 +558,7 @@ function showDetail(place) {
   const description = withUsd(tField(place, 'description'));
   const tip        = withUsd(tField(place, 'tip'));
   const nota       = withUsd(tField(place, 'nota'));
+  const cuidado    = tField(place, 'cuidado');
   const incluye    = (activeLang === 'en' && place.incluye_en) ? place.incluye_en : place.incluye;
 
   document.getElementById('panel-content').innerHTML = `
@@ -569,6 +572,11 @@ function showDetail(place) {
       <div class="panel-tip">
         <div class="tip-label">💬 ${t.receptionistTip}</div>
         <div class="tip-text">${tip}</div>
+      </div>` : ''}
+    ${cuidado ? `
+      <div class="panel-tip panel-cuidado">
+        <div class="tip-label">🌱 ${t.careTip}</div>
+        <div class="tip-text">${cuidado}</div>
       </div>` : ''}
     ${incluye && incluye.length ? `
       <div class="panel-incluye">
