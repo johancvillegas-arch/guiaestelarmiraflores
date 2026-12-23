@@ -397,6 +397,8 @@
       "hours_en": "Open all day",
       "description_en": "Clifftop park and Miraflores' official paragliding launch site. Named after naturalist Antonio Raimondi.",
       "tip_en": "This is where the tandem paragliding instructors operate. No prior experience needed. Cost approx. S/150–S/250.",
+      "cuidado": "Camina por los senderos y mantén distancia del borde del acantilado, que es frágil. Respeta la zona de despegue y no dejes residuos.",
+      "cuidado_en": "Stay on the paths and keep away from the fragile cliff edge. Respect the take-off area and leave no litter.",
       "foto": "img/miraflores/Parque Raimondi.webp"
     },
     {
@@ -413,6 +415,8 @@
       "hours_en": "Open all day",
       "description_en": "A tribute to the German mathematician and archaeologist who dedicated her life to studying the Nazca Lines. Gardens with ocean views.",
       "tip_en": "A quiet spot to sit and read or take in the Pacific. Less crowded than Parque del Amor.",
+      "cuidado": "Camina por los senderos sin pisar las zonas sembradas y deja los jardines tal como los encontraste.",
+      "cuidado_en": "Keep to the paths, avoid stepping on planted areas and leave the gardens as you found them.",
       "foto": "img/miraflores/Parque Maria Reiche.webp"
     },
     {
@@ -429,6 +433,8 @@
       "hours_en": "Open all day",
       "description_en": "A gift from the Italian city of Domodossola. European-style gardens with sculptures and benches along the cliffside.",
       "tip_en": "One of the lesser-known parks along the boardwalk but one of the prettiest. Perfect for sunset photos.",
+      "cuidado": "Aprecia las esculturas sin subirte ni apoyarte en ellas, y no cortes plantas ni flores.",
+      "cuidado_en": "Enjoy the sculptures without climbing or leaning on them, and don't pick plants or flowers.",
       "foto": "img/miraflores/Parque Domodossola.webp"
     },
     {
@@ -445,6 +451,8 @@
       "hours_en": "Open all day",
       "description_en": "Miraflores' most iconic park. Home to \"El Beso\" (The Kiss), a sculpture by Peruvian artist Víctor Delfín. Gaudí-inspired mosaic benches overlooking the Pacific.",
       "tip_en": "The best sunset in Miraflores is seen from here. Arrive 30 minutes before sunset. Completely free.",
+      "cuidado": "Cuida los mosaicos: no escribas sobre ellos ni retires piezas. Deposita tus residuos en los tachos.",
+      "cuidado_en": "Protect the mosaics: don't write on them or remove pieces. Put your litter in the bins.",
       "foto": "img/miraflores/Parque del Amor.webp"
     },
     {
@@ -461,6 +469,8 @@
       "hours_en": "Open all day",
       "description_en": "Elevated park above Larcomar with panoramic views of the mall and the Pacific. The link between the boardwalk and Larcomar.",
       "tip_en": "You can head straight down to Larcomar from here via the stairs or elevator. Spectacular views at night.",
+      "cuidado": "Deposita tus residuos en los tachos: con la brisa, lo que queda suelto puede terminar en el acantilado y el mar.",
+      "cuidado_en": "Use the bins: with the sea breeze, loose litter can end up on the cliff and in the ocean.",
       "foto": "img/miraflores/Parque Salazar.webp"
     },
     {
@@ -477,6 +487,8 @@
       "hours_en": "Open all day",
       "description_en": "The southern end of the Miraflores boardwalk, bordering Barranco. The quietest, most tree-lined stretch of the coastal circuit.",
       "tip_en": "From here you can keep walking toward Barranco along the boardwalk — about 20 more minutes with ocean views.",
+      "cuidado": "Respeta la separación entre ciclovía y veredas, y no pises la vegetación del acantilado.",
+      "cuidado_en": "Keep to the bike lane or footpath as appropriate, and don't trample the cliffside vegetation.",
       "foto": "img/miraflores/Parque de la Reserva del Malecon.webp"
     },
     {
@@ -493,6 +505,8 @@
       "hours_en": "Open all day",
       "description_en": "A park designed as a Chinese garden, donated by Lima's Chinese-Peruvian community. A pagoda, ornamental plants and clifftop Pacific views.",
       "tip_en": "A quiet, photogenic corner of the boardwalk. Less known to tourists — ideal for a relaxed break with ocean views.",
+      "cuidado": "Disfruta la pagoda y los jardines sin alterar nada, y habla en voz baja para conservar la calma del lugar.",
+      "cuidado_en": "Enjoy the pagoda and gardens without disturbing anything, and keep your voice down to preserve the calm.",
       "foto": "img/miraflores/Parque Chino de Miraflores.webp"
     },
     {
@@ -509,6 +523,8 @@
       "hours_en": "Open all day",
       "description_en": "A park at the northern end of the Miraflores boardwalk, near the border with San Isidro. A quiet, tree-lined clifftop area.",
       "tip_en": "Perfect for escaping the bustle of central Miraflores. From here you can walk south along the boardwalk with continuous Pacific views.",
+      "cuidado": "Llévate tus residuos, no enciendas fogatas y, si vas con mascota, recoge sus desechos.",
+      "cuidado_en": "Take your litter with you, don't light fires and, if you bring a pet, pick up after it.",
       "foto": "img/miraflores/Parque De La Pera.webp"
     },
     {
@@ -525,6 +541,8 @@
       "hours_en": "Open all day",
       "description_en": "The heart of Miraflores. Famous for dozens of stray cats adopted by the neighborhood. On weekends there's a craft fair, folk dance shows and live performers.",
       "tip_en": "Just a few minutes from the hotel. The cats are tame and let you pet them. Free folk dance shows in the amphitheater on weekends.",
+      "cuidado": "Acaricia a los gatos con suavidad, sin cargarlos ni darles tu comida. Deja limpias las bancas y jardines.",
+      "cuidado_en": "Pet the cats gently, without picking them up or sharing your food. Leave benches and gardens clean.",
       "foto": "img/miraflores/Parque Kennedy.webp"
     },
     {
@@ -541,6 +559,8 @@
       "hours_en": "Mon–Sun: 6:00 AM – 10:00 PM",
       "description_en": "Historic park honoring the Battle of Miraflores (1881). Large green areas, sports courts and monuments. A quiet retreat away from the tourist crowds.",
       "tip_en": "Less crowded than Parque Kennedy. A good spot for jogging, a picnic or just relaxing. Public restrooms available.",
+      "cuidado": "Es un espacio de memoria histórica: respeta los monumentos y deja limpias las zonas de descanso.",
+      "cuidado_en": "This is a place of historical memory: respect the monuments and leave rest areas clean.",
       "foto": "img/miraflores/Parque Reducto N2.webp"
     },
     {
@@ -1460,6 +1480,8 @@
       "hours_en": "Open all day",
       "description_en": "Urban forest declared a National Monument, with over 1,500 olive trees brought over from colonial Peru. San Isidro's traditional green heritage.",
       "tip_en": "The oldest olive trees are over 400 years old. Ideal for a quiet stroll or a break between sightseeing.",
+      "cuidado": "No arranques aceitunas ni ramas ni trepes los olivos: algunos tienen siglos. Camina por los senderos.",
+      "cuidado_en": "Don't pick olives or branches or climb the trees: some are centuries old. Stick to the paths.",
       "foto": "img/miraflores/Parque El Olivar.webp"
     },
     {
